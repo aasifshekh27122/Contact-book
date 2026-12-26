@@ -33,6 +33,19 @@ app.post("/contacts", async (req, res) => {
   res.status(201).json(contactss);
 });
 
+app.get("/contacts/:id", async (req, res) => {
+  try {
+    const contactFound = await cont.findById(req.params.id);
+
+    if (!contactFound) {
+      return res.status(404).json({ message: "nhi mila contact" });
+    }
+    res.json(contactFound);
+  } catch (error) {
+    res.status(400).json({ message: "galat id" });
+  }
+});
+
 app.delete("/contacts/:id", async (req, res) => {
   const deleted = await cont.findByIdAndDelete(req.params.id);
 
